@@ -1,5 +1,7 @@
 import { createHash } from 'node:crypto';
-import { neon } from '@neondatabase/serverless';
+import postgres from 'postgres';
+
+let client;
 
 export function getDb() {
   if (!process.env.DATABASE_URL) {
@@ -7,7 +9,12 @@ export function getDb() {
     error.statusCode = 503;
     throw error;
   }
-  return neon(process.env.DATABASE_URL);
+  client ||= postgres(process.env.DATABASE_URL, {
+    max: 10,
+    idle_timeout: 20,
+    connect_timeout: 10,
+  });
+  return client;
 }
 
 export function json(res, status, body) {

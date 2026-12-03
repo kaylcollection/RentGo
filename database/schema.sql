@@ -1,4 +1,4 @@
--- Run this once against the Neon database connected to your Vercel project.
+-- Run this once against the PostgreSQL database used by RentGo.
 CREATE TABLE IF NOT EXISTS users (
   id text PRIMARY KEY,
   name text NOT NULL,

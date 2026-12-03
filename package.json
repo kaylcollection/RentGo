@@ -3,15 +3,16 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=20.12"
+  },
   "scripts": {
-    "dev": "node node_modules/vercel/dist/vc.js dev --yes",
+    "dev": "node --watch server.js",
+    "start": "node server.js",
     "seed:admin": "node scripts/seed-admin.js"
   },
   "dependencies": {
-    "@neondatabase/serverless": "^1.0.2",
-    "bcryptjs": "^3.0.2"
-  },
-  "devDependencies": {
-    "vercel": "^48.1.0"
+    "bcryptjs": "^3.0.2",
+    "postgres": "^3.4.7"
   }
 }

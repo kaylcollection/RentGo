@@ -905,7 +905,7 @@ function startRealtimeSync(){
 }
 function renderDataSyncError(user,stage,error){
   const detail=stage==='data'
-    ?'Login berhasil, tetapi data akun dari Neon gagal dimuat. Pastikan database/schema.sql dan database/features.sql sudah dijalankan pada database yang dipakai Vercel.'
+    ?'Login berhasil, tetapi data akun gagal dimuat. Pastikan database/schema.sql dan database/features.sql sudah dijalankan pada database PostgreSQL aplikasi.'
     :'Login berhasil, tetapi sesi akun tidak bisa diverifikasi oleh API.';
   document.getElementById('app').innerHTML=`
     <div style="min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--bg)">

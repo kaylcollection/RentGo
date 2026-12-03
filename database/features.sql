@@ -1,4 +1,4 @@
--- Run after database/schema.sql in the Neon SQL Editor.
+-- Run after database/schema.sql in the PostgreSQL SQL console.
 -- This adds tables/columns for the current RentGo frontend data model.
 -- The current frontend compresses uploaded images and stores small data URIs in these text columns.
 
